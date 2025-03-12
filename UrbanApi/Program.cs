@@ -1,7 +1,12 @@
+using UrbanApi.Context;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-
+string mySqlConnection = builder.Configuration.GetConnectionString("DefaultConnection") ?? "";
+builder.Services.AddDbContextPool<AppDbContext>(op => op.UseNpgsql(mySqlConnection));
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
