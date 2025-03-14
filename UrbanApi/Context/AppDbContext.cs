@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using UrbanApi.Models;
 
 namespace UrbanApi.Context
 {
@@ -13,5 +14,7 @@ namespace UrbanApi.Context
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
         }
+
+        public DbSet<Usuario> Usuario { get; set; }
     }
 }
