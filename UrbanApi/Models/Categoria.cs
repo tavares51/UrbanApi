@@ -7,7 +7,6 @@ namespace UrbanApi.Models
         [Key]
         public Guid Id { get; set; } = Guid.NewGuid();
 
-
         [Required]
         [StringLength(30)]
         public string? Nome { get; set; }
