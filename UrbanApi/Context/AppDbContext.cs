@@ -13,8 +13,21 @@ namespace UrbanApi.Context
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<Usuario>()
+                .HasOne(u => u.Setor) // Um usuário pertence a um setor
+                .WithMany(s => s.Usuarios) // Um setor tem muitos usuários
+                .HasForeignKey(u => u.SetorId)
+                .OnDelete(DeleteBehavior.Restrict); // Evita deleção em cascata
+
+            modelBuilder.Entity<Setor>()
+                .HasOne(s => s.Categoria) // Um Setor tem uma Categoria
+                .WithOne(c => c.Setor)    // Uma Categoria pertence a um Setor
+                .HasForeignKey<Setor>(s => s.CategoriaId) // CategoriaId é a FK
+                .OnDelete(DeleteBehavior.Restrict); // Evita deleção em cascata
         }
 
         public DbSet<Usuario> Usuario { get; set; }
+        public DbSet<Categoria> Categoria { get; set; }
+        public DbSet<Setor> Setor { get; set; }
     }
 }

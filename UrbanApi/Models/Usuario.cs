@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using UrbanApi.Utils;
 
 namespace UrbanApi.Models
@@ -31,5 +32,10 @@ namespace UrbanApi.Models
 
         public DateTime DataHoraCriacao { get => dataHoraCriacao; set => dataHoraCriacao = value; }
         public DateTime? UltimaAlteracao { get; set; }
+
+
+        [ForeignKey("Setor")]
+        public Guid? SetorId { get; set; }
+        public Setor? Setor { get; set; }
     }
 }

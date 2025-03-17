@@ -1,8 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Swashbuckle.AspNetCore.Annotations;
 using UrbanApi.DTOs.Usuarios;
 using UrbanApi.Models;
-using UrbanApi.Services;
+using UrbanApi.Services.Usuarios;
 
 namespace UrbanApi.Controllers
 {

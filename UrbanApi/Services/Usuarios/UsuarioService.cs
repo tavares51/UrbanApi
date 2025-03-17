@@ -1,7 +1,7 @@
 ﻿using UrbanApi.Models;
 using UrbanApi.Repositories.Usuarios;
 
-namespace UrbanApi.Services
+namespace UrbanApi.Services.Usuarios
 {
     public class UsuarioService : IUsuarioService
     {

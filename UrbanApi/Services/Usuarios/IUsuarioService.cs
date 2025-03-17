@@ -1,6 +1,6 @@
 ﻿using UrbanApi.Models;
 
-namespace UrbanApi.Services
+namespace UrbanApi.Services.Usuarios
 {
     public interface IUsuarioService
     {
