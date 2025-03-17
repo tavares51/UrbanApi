@@ -51,5 +51,12 @@ namespace UrbanApi.Repositories.Usuarios
         {
             return await _context.Usuario.AsNoTracking().ToListAsync();
         }
+
+        public async Task<IEnumerable<Usuario>> ObterUsuariosPorIdsAsync(IEnumerable<Guid> ids)
+        {
+            return await _context.Usuario
+                .Where(u => ids.Contains(u.Id))
+                .ToListAsync();
+        }
     }
 }

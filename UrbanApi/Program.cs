@@ -1,7 +1,12 @@
 using UrbanApi.Context;
 using Microsoft.EntityFrameworkCore;
 using UrbanApi.Repositories.Usuarios;
-using UrbanApi.Services;
+using UrbanApi.Services.Cateogorias;
+using UrbanApi.Repositories.Categorias;
+using UrbanApi.Services.Usuarios;
+using UrbanApi.Repositories.Setores;
+using UrbanApi.Services.Setores;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +22,10 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
 builder.Services.AddScoped<IUsuarioService, UsuarioService>();
+builder.Services.AddScoped<ICategoriaRepository, CategoriaRepository>();
+builder.Services.AddScoped<ICategoriaService, CategoriaService>();
+builder.Services.AddScoped<ISetorRepository, SetorRepository>();
+builder.Services.AddScoped<ISetorService, SetorService>();
 
 builder.Services.AddCors(options =>
 {
@@ -28,6 +37,11 @@ builder.Services.AddCors(options =>
     });
 });
 
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.Preserve;
+    });
 
 var app = builder.Build();
 
