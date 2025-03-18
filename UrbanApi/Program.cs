@@ -7,6 +7,8 @@ using UrbanApi.Services.Usuarios;
 using UrbanApi.Repositories.Setores;
 using UrbanApi.Services.Setores;
 using System.Text.Json.Serialization;
+using UrbanApi.Repositories.Chamados;
+using UrbanApi.Services.Chamados;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,6 +28,8 @@ builder.Services.AddScoped<ICategoriaRepository, CategoriaRepository>();
 builder.Services.AddScoped<ICategoriaService, CategoriaService>();
 builder.Services.AddScoped<ISetorRepository, SetorRepository>();
 builder.Services.AddScoped<ISetorService, SetorService>();
+builder.Services.AddScoped<IChamadoRepository, ChamadoRepository>();
+builder.Services.AddScoped<IChamadoService, ChamadoService>();
 
 builder.Services.AddCors(options =>
 {

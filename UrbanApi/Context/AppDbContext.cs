@@ -29,5 +29,7 @@ namespace UrbanApi.Context
         public DbSet<Usuario> Usuario { get; set; }
         public DbSet<Categoria> Categoria { get; set; }
         public DbSet<Setor> Setor { get; set; }
+        public DbSet<Chamado> Chamado { get; set; }
+        public DbSet<HistoricoStatus> HistoricoStatus { get; set; }
     }
 }
