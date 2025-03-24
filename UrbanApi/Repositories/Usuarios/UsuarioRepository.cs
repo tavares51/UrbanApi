@@ -58,5 +58,10 @@ namespace UrbanApi.Repositories.Usuarios
                 .Where(u => ids.Contains(u.Id))
                 .ToListAsync();
         }
+
+        public async Task<Usuario?> ValidarUsuarioAsync(string email, string senha)
+        {
+            return await _context.Usuario.Where(u => u.Email == email && u.Senha == senha).FirstOrDefaultAsync();
+        }
     }
 }
