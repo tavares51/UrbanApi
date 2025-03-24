@@ -40,5 +40,10 @@ namespace UrbanApi.Services.Usuarios
         {
             return await _usuarioRepository.ObterUsuariosAsync();
         }
+
+        public async Task<Usuario?> ValidarUsuarioAsync(string email, string senha)
+        {
+            return await _usuarioRepository.ValidarUsuarioAsync(email, senha);
+        }
     }
 }

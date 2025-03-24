@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Swashbuckle.AspNetCore.Annotations;
+using System.Runtime.CompilerServices;
 using UrbanApi.DTOs.Usuarios;
 using UrbanApi.Models;
 using UrbanApi.Services.Usuarios;
@@ -71,6 +72,18 @@ namespace UrbanApi.Controllers
             var novoUsuario = await _usuarioService.InserirUsuarioAsync(usuario);
             return CreatedAtAction(nameof(ObterPorId), new { id = novoUsuario?.Id }, novoUsuario);
         }
+
+        [HttpPost("login")]
+        public async Task<IActionResult> LoginUsuario([FromBody] UsuarioLogin dto)
+        {
+            var usuario = await _usuarioService.ValidarUsuarioAsync(email: dto.Email!, senha: dto.Senha!);
+            if (usuario == null)
+            {
+                return Unauthorized("Credenciais inválidas");
+            }
+            return Ok(usuario);
+        }
+
 
         [HttpPut]
         [SwaggerOperation(Summary = "Atualiza um usuário", Description = "Modifica os dados de um usuário existente.")]

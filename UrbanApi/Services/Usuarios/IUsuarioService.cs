@@ -10,5 +10,6 @@ namespace UrbanApi.Services.Usuarios
         Task<Usuario?> ObterPorDocumentoAsync(string documento);
         Task<Usuario?> ObterPorIdAsync(Guid id);
         Task<IEnumerable<Usuario>> ObterUsuariosAsync();
+        Task<Usuario?> ValidarUsuarioAsync(string email, string senha);
     }
 }
