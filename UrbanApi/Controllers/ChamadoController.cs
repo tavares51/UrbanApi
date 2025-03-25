@@ -28,6 +28,16 @@ namespace UrbanApi.Controllers
             return Ok(chamados);
         }
 
+        [HttpGet("chamados-usuario/{usuarioId}")]
+        [SwaggerOperation(Summary = "Obtém todos os chamados por usuário", Description = "Retorna uma lista de chamados cadastrados do usuário.")]
+        [SwaggerResponse(200, "Lista de chamados retornada com sucesso", typeof(IEnumerable<Chamado>))]
+        [SwaggerResponse(404, "Chamados não encontrado")]
+        public async Task<IActionResult> ObterPorUsuario(Guid usuarioId)
+        {
+            var chamados = await _chamadoService.ObterTodosPorUsuario(usuarioId);
+            return chamados != null ? Ok(chamados) : NotFound();
+        }
+
         [HttpGet("{id}")]
         [SwaggerOperation(Summary = "Obtém um chamado por ID", Description = "Retorna os dados de um chamado específico pelo ID.")]
         [SwaggerResponse(200, "Chamado encontrado", typeof(Chamado))]

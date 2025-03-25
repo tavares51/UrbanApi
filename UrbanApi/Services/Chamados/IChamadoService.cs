@@ -9,5 +9,6 @@ namespace UrbanApi.Services.Chamados
         Task<Chamado?> InserirAsync(Chamado chamado);
         Task<Chamado?> ObterPorIdAsync(Guid id);
         Task<IEnumerable<Chamado>> ObterTodosAsync();
+        Task<IEnumerable<Chamado>> ObterTodosPorUsuario(Guid userId);
     }
 }
