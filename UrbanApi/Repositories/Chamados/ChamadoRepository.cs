@@ -44,5 +44,10 @@ namespace UrbanApi.Repositories.Chamados
         {
             return await _context.Chamado.AsNoTracking().ToListAsync();
         }
+
+        public async Task<IEnumerable<Chamado>> ObterTodosPorUsuario(Guid userId)
+        {
+            return await _context.Chamado.Where(c => c.UsuarioId == userId).ToListAsync();
+        }
     }
 }
