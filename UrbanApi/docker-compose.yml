@@ -1,14 +1,12 @@
-﻿version: '3.8'
+version: '3.8'
 
 services:
   urbanapi:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: urbanapi
     ports:
       - "8080:80"
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
       - ASPNETCORE_URLS=http://+:80
-    restart: always
