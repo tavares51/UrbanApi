@@ -1,31 +1,34 @@
-# 1Ô∏è‚É£ Imagem base para rodar a aplica√ß√£o
+# Usando a imagem base do runtime do ASP.NET
 FROM mcr.microsoft.com/dotnet/aspnet:7.0 AS base
 WORKDIR /app
 EXPOSE 80
 EXPOSE 443
 
-# 2Ô∏è‚É£ Imagem do SDK para compilar a aplica√ß√£o
+# Etapa de build da aplicaÁ„o
 FROM mcr.microsoft.com/dotnet/sdk:7.0 AS build
 WORKDIR /src
 
-# Copia somente o arquivo .csproj para restaurar as depend√™ncias
-COPY UrbanApi/*.csproj UrbanApi/
+# Copia o arquivo de projeto e restaura as dependÍncias
+COPY UrbanApi.csproj ./
+RUN dotnet restore "UrbanApi.csproj"
 
-# Restaura os pacotes primeiro (melhor cache)
-RUN dotnet restore "UrbanApi/UrbanApi.csproj"
-
-# Agora copia todo o c√≥digo
+# Copia todo o cÛdigo-fonte para dentro do container
 COPY . .
 
-WORKDIR "/src/UrbanApi"
-RUN dotnet build -c Release -o /app/build
+# Compila a aplicaÁ„o
+RUN dotnet build "UrbanApi.csproj" -c Release -o /app/build
 
-# 3Ô∏è‚É£ Publica√ß√£o da aplica√ß√£o
+# PublicaÁ„o da aplicaÁ„o
 FROM build AS publish
-RUN dotnet publish -c Release -o /app/publish
+RUN dotnet publish "UrbanApi.csproj" -c Release -o /app/publish /p:UseAppHost=false
 
-# 4Ô∏è‚É£ Configura√ß√£o final da imagem
+# Imagem final para execuÁ„o da aplicaÁ„o
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
+
+# Definir URLs para execuÁ„o no Docker
+ENV ASPNETCORE_URLS=http://+:80
+
+# Comando de entrada para execuÁ„o da API
 ENTRYPOINT ["dotnet", "UrbanApi.dll"]
