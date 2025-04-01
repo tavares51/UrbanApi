@@ -4,31 +4,31 @@ WORKDIR /app
 EXPOSE 80
 EXPOSE 443
 
-# Etapa de build da aplicação
+# Etapa de build da aplicaÃ§Ã£o
 FROM mcr.microsoft.com/dotnet/sdk:7.0 AS build
 WORKDIR /src
 
-# Copia o arquivo de projeto e restaura as dependências
-COPY UrbanApi.csproj ./
+# Copia o arquivo de projeto e restaura as dependÃªncias
+COPY UrbanApi.csproj UrbanApi.csproj  # <- Mantendo o mesmo nome
 RUN dotnet restore "UrbanApi.csproj"
 
-# Copia todo o código-fonte para dentro do container
+# Copia todo o cÃ³digo-fonte para dentro do container
 COPY . .
 
-# Compila a aplicação
+# Compila a aplicaÃ§Ã£o
 RUN dotnet build "UrbanApi.csproj" -c Release -o /app/build
 
-# Publicação da aplicação
+# PublicaÃ§Ã£o da aplicaÃ§Ã£o
 FROM build AS publish
 RUN dotnet publish "UrbanApi.csproj" -c Release -o /app/publish /p:UseAppHost=false
 
-# Imagem final para execução da aplicação
+# Imagem final para execuÃ§Ã£o da aplicaÃ§Ã£o
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
 
-# Definir URLs para execução no Docker
+# Definir URLs para execuÃ§Ã£o no Docker
 ENV ASPNETCORE_URLS=http://+:80
 
-# Comando de entrada para execução da API
+# Comando de entrada para execuÃ§Ã£o da API
 ENTRYPOINT ["dotnet", "UrbanApi.dll"]
