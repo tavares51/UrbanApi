@@ -1,34 +1,30 @@
-# Usando a imagem base do runtime do ASP.NET
-FROM mcr.microsoft.com/dotnet/aspnet:7.0 AS base
+# Acesse https://aka.ms/customizecontainer para saber como personalizar seu cont√™iner de depura√ß√£o e como o Visual Studio usa este Dockerfile para criar suas imagens para uma depura√ß√£o mais r√°pida.
+
+# Esta fase √© usada durante a execu√ß√£o no VS no modo r√°pido (Padr√£o para a configura√ß√£o de Depura√ß√£o)
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
+USER $APP_UID
 WORKDIR /app
-EXPOSE 80
-EXPOSE 443
+EXPOSE 8080
+EXPOSE 8081
 
-# Etapa de build da aplicaÁ„o
-FROM mcr.microsoft.com/dotnet/sdk:7.0 AS build
+
+# Esta fase √© usada para compilar o projeto de servi√ßo
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-
-# Copia o arquivo de projeto e restaura as dependÍncias
-COPY UrbanApi.csproj ./
-RUN dotnet restore "UrbanApi.csproj"
-
-# Copia todo o cÛdigo-fonte para dentro do container
+COPY ["UrbanApi/UrbanApi.csproj", "UrbanApi/"]
+RUN dotnet restore "./UrbanApi/UrbanApi.csproj"
 COPY . .
+WORKDIR "/src/UrbanApi"
+RUN dotnet build "./UrbanApi.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
-# Compila a aplicaÁ„o
-RUN dotnet build "UrbanApi.csproj" -c Release -o /app/build
-
-# PublicaÁ„o da aplicaÁ„o
+# Esta fase √© usada para publicar o projeto de servi√ßo a ser copiado para a fase final
 FROM build AS publish
-RUN dotnet publish "UrbanApi.csproj" -c Release -o /app/publish /p:UseAppHost=false
+ARG BUILD_CONFIGURATION=Release
+RUN dotnet publish "./UrbanApi.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
-# Imagem final para execuÁ„o da aplicaÁ„o
+# Esta fase √© usada na produ√ß√£o ou quando executada no VS no modo normal (padr√£o quando n√£o est√° usando a configura√ß√£o de Depura√ß√£o)
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-
-# Definir URLs para execuÁ„o no Docker
-ENV ASPNETCORE_URLS=http://+:80
-
-# Comando de entrada para execuÁ„o da API
 ENTRYPOINT ["dotnet", "UrbanApi.dll"]
