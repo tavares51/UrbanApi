@@ -9,7 +9,7 @@ FROM mcr.microsoft.com/dotnet/sdk:7.0 AS build
 WORKDIR /src
 
 # Copia o arquivo de projeto e restaura as dependências
-COPY UrbanApi.csproj ./
+COPY UrbanApi/UrbanApi.csproj ./
 RUN dotnet restore "UrbanApi.csproj"
 
 # Copia todo o código-fonte para dentro do container
