@@ -38,10 +38,14 @@ builder.Services.AddScoped<IKpiService, KpiService>();
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll",
-        policy => policy.AllowAnyOrigin()
-                        .AllowAnyMethod()
-                        .AllowAnyHeader());
+        policy =>
+        {
+            policy.AllowAnyOrigin()
+                  .AllowAnyMethod()
+                  .AllowAnyHeader();
+        });
 });
+
 
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
