@@ -10,5 +10,6 @@ namespace UrbanApi.Services.Chamados
         Task<Chamado?> ObterPorIdAsync(Guid id);
         Task<IEnumerable<Chamado>> ObterTodosAsync();
         Task<IEnumerable<Chamado>> ObterTodosPorUsuario(Guid userId);
+        Task<Chamado?> ObterUltimoChamadoUsuario(Guid userId);
     }
 }

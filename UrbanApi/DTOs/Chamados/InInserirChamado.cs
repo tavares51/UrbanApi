@@ -13,9 +13,6 @@ namespace UrbanApi.DTOs.Chamados
         [Required(ErrorMessage = "Usuário não informado")]
         public Guid UsuarioId { get; set; }
 
-        [Required(ErrorMessage = "Categoria não informada")]
-        public Guid CategoriaId { get; set; }
-
         public double Latitude { get; set; }
         public double Longitude { get; set; }
 

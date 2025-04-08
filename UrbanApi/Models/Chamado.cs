@@ -11,6 +11,8 @@ namespace UrbanApi.Models
         [Key]
         public Guid Id { get; set; } = Guid.NewGuid();
 
+        public string? CodigoRastreamento { get; set; } 
+
         [Required]
         [StringLength(500)]
         public string? Descricao { get; set; }
@@ -19,8 +21,7 @@ namespace UrbanApi.Models
         public Guid UsuarioId { get; set; }
         public Usuario? Usuario { get; set;}
 
-        [Required]
-        public Guid CategoriaId { get; set; }
+        public Guid? CategoriaId { get; set; }
         public Categoria? Categoria { get; set; }
 
         public double Latitude { get; set; } 

@@ -24,6 +24,12 @@ namespace UrbanApi.Context
                 .WithOne(c => c.Setor)    // Uma Categoria pertence a um Setor
                 .HasForeignKey<Setor>(s => s.CategoriaId) // CategoriaId é a FK
                 .OnDelete(DeleteBehavior.Restrict); // Evita deleção em cascata
+
+            modelBuilder.Entity<Chamado>()
+                .HasOne(c => c.Categoria)
+                .WithMany()
+                .HasForeignKey(c => c.CategoriaId)
+                .IsRequired(false);
         }
 
         public DbSet<Usuario> Usuario { get; set; }

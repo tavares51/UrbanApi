@@ -9,14 +9,9 @@ namespace UrbanApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ChamadoController : ControllerBase
+    public class ChamadoController(IChamadoService chamadoService) : ControllerBase
     {
-        private readonly IChamadoService _chamadoService;
-
-        public ChamadoController(IChamadoService chamadoService)
-        {
-            _chamadoService = chamadoService;
-        }
+        private readonly IChamadoService _chamadoService = chamadoService;
 
         [HttpGet]
         [SwaggerOperation(Summary = "Obtém todos os chamados", Description = "Retorna uma lista de chamados cadastrados.")]
@@ -53,26 +48,45 @@ namespace UrbanApi.Controllers
         [SwaggerOperation(Summary = "Cria um novo chamado", Description = "Adiciona um novo chamado ao sistema.")]
         [SwaggerResponse(201, "Chamado criado com sucesso", typeof(InInserirChamado))]
         [SwaggerResponse(400, "Dados inválidos")]
+        [HttpPost]
         public async Task<IActionResult> InserirChamado([FromBody] InInserirChamado dto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
+            var ultimoChamado = await _chamadoService.ObterUltimoChamadoUsuario(dto.UsuarioId);
+            int proximoNumero = 1;
+
+            if (ultimoChamado != null && !string.IsNullOrWhiteSpace(ultimoChamado.CodigoRastreamento))
+            {
+                var numeroStr = new string([.. ultimoChamado.CodigoRastreamento.Where(char.IsDigit)]);
+                if (int.TryParse(numeroStr, out var numero))
+                    proximoNumero = numero + 1;
+                else
+                    return StatusCode(500, "Erro ao interpretar o último código de rastreamento.");
+            }
+
             var chamado = new Chamado
             {
                 Descricao = dto.Descricao,
                 UsuarioId = dto.UsuarioId,
-                CategoriaId = dto.CategoriaId,
                 Latitude = dto.Latitude,
                 Longitude = dto.Longitude,
                 Endereco = dto.Endereco,
                 Status = dto.Status,
-                Gravidade = dto.Gravidade
+                Gravidade = dto.Gravidade,
+                CodigoRastreamento = $"#{proximoNumero:D4}",
+                CategoriaId = null
             };
 
             var novoChamado = await _chamadoService.InserirAsync(chamado);
-            return CreatedAtAction(nameof(ObterPorId), new { id = novoChamado?.Id }, novoChamado);
+
+            if (novoChamado == null)
+                return StatusCode(500, "Erro ao salvar o chamado.");
+
+            return CreatedAtAction(nameof(ObterPorId), new { id = novoChamado.Id }, novoChamado);
         }
+
 
         [HttpPut]
         [SwaggerOperation(Summary = "Atualiza um chamado", Description = "Modifica os dados de um chamado existente.")]

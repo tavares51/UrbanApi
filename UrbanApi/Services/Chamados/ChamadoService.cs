@@ -40,5 +40,10 @@ namespace UrbanApi.Services.Chamados
         {
             return await _repository.ObterTodosPorUsuario(userId);
         }
+
+        public async Task<Chamado?> ObterUltimoChamadoUsuario(Guid userId)
+        {
+            return await _repository.ObterUltimoChamadoUsuario(userId);
+        }
     }
 }

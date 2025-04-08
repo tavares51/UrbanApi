@@ -49,5 +49,13 @@ namespace UrbanApi.Repositories.Chamados
         {
             return await _context.Chamado.Where(c => c.UsuarioId == userId).ToListAsync();
         }
+
+        public async Task<Chamado?> ObterUltimoChamadoUsuario(Guid userId)
+        {
+            return await _context.Chamado
+                .Where(c => c.UsuarioId == userId && c.CodigoRastreamento != null)
+                .OrderByDescending(c => c.CodigoRastreamento)
+                .FirstOrDefaultAsync();
+        }
     }
 }
